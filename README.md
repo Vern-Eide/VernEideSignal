@@ -67,7 +67,7 @@ Open `js/content.js` and add an object to the `articles` array. Each article nee
 - `dek`: the card summary and modal standfirst
 - `byline`
 - `image`: a path to an image or newsletter page
-- `body`: an array with one paragraph per quoted string
+- `body`: an array with one paragraph per quoted string; full-width images can be added as `{ type: "image", src, alt, caption }` objects
 
 The Home and Articles pages build their cards from that single list. No HTML rewiring is required. Put the newest stories first. The Home page currently shows the first five; change `data-limit="5"` in `index.html` if a future issue needs a different number.
 
@@ -79,7 +79,7 @@ The Home and Articles pages build their cards from that single list. No HTML rew
 4. Add the issue to the beginning of the `issues` array in `js/content.js`. Set `id`, `title`, `kicker`, `pages`, `pdf`, and `note`.
 5. Update the Home hero cover path, issue label and introductory copy in `index.html`.
 
-The archive currently contains the web-ready Fall 2026, Summer 2026, Spring 2026, Winter 2026 and Fall 2025 editions. Fall 2026 is the current issue.
+The archive currently contains the web-ready Winter 2026, Fall 2026, Summer 2026, Spring 2026, Winter 2025 and Fall 2025 editions. Winter 2026 is the current issue; the earlier winter edition is labeled Winter 2025 to keep the two releases distinct.
 
 ## Recommended InDesign export workflow
 

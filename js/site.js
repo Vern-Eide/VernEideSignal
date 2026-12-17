@@ -84,6 +84,12 @@
     </article>`;
   }
 
+  function articleBodyItem(item) {
+    if (typeof item === 'string') return `<p>${item}</p>`;
+    if (item?.type === 'image') return `<figure class="article-body-image"><img src="${item.src}" alt="${item.alt || ''}" loading="lazy">${item.caption ? `<figcaption>${item.caption}</figcaption>` : ''}</figure>`;
+    return '';
+  }
+
   document.querySelectorAll('[data-article-grid]').forEach(grid => {
     const limit = Number(grid.dataset.limit || content.articles.length);
     grid.innerHTML = content.articles.slice(0, limit).map(articleCard).join('');
@@ -93,8 +99,14 @@
     const article = content.articles.find(item => item.id === id);
     if (!article || !modal) return;
     returnFocus = trigger;
-    modalContent.innerHTML = `<div class="article-image article-image-${article.id}"><img src="${article.image}" alt="Featured image for ${article.title}"></div>
-      <div class="article-copy"><span class="category">${article.category}</span><h2 id="articleTitle">${article.title}</h2><p class="dek">${article.dek}</p><div class="byline">${article.byline}</div><div class="body">${article.body.map(p => `<p>${p}</p>`).join('')}</div></div>`;
+    const solidHeader = article.headerStyle === 'solid-blue';
+    const articleHeader = solidHeader
+      ? `<div class="article-image article-image-solid-blue"><div class="article-solid-heading"><span>${article.category}</span><h2 id="articleTitle">${article.title}</h2></div></div>`
+      : `<div class="article-image article-image-${article.id}"><img src="${article.image}" alt="Featured image for ${article.title}"></div>`;
+    const articleHeading = solidHeader ? '' : `<span class="category">${article.category}</span><h2 id="articleTitle">${article.title}</h2>`;
+    const articleCta = article.cta ? `<a class="article-cta" href="${article.cta.href}" target="_blank" rel="noopener noreferrer external">${article.cta.label} &rarr;</a>` : '';
+    modalContent.innerHTML = `${articleHeader}
+      <div class="article-copy">${articleHeading}<p class="dek">${article.dek}</p><div class="byline">${article.byline}</div>${articleCta}<div class="body">${article.body.map(articleBodyItem).join('')}</div></div>`;
     modal.classList.add('open');
     modal.setAttribute('aria-hidden','false');
     document.body.classList.add('modal-open');
